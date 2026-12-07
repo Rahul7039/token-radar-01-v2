@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols, priced and proven</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">◉</div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Pre-token protocols, priced by a fitted model — every term tested, every protocol accounted for.</p>
+    </div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<section class="strip kpis" id="kpis"></section>
+<section class="strip selfcheck" id="selfcheck"></section>
+
+<nav class="tabs">
+  <button data-tab="board" class="tab active">The Board</button>
+  <button data-tab="ledger" class="tab">Full Ledger — 758 / 758</button>
+  <button data-tab="model" class="tab">Model &amp; Validation</button>
+</nav>
+
+<main>
+  <section id="view-board">
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search name, slug or category…">
+      <select id="cat"></select>
+      <label class="check"><input type="checkbox" id="watchonly"> Watchlist only</label>
+      <select id="verdict">
+        <option value="">Any verdict</option>
+        <option>Farm</option>
+        <option>Marginal</option>
+        <option>Skip</option>
+      </select>
+      <select id="sort">
+        <option value="rank">Sort: model rank</option>
+        <option value="value">Sort: implied value</option>
+        <option value="tvl">Sort: TVL</option>
+        <option value="odds">Sort: launch odds</option>
+        <option value="nph">Sort: net per hour</option>
+        <option value="conf">Sort: confidence</option>
+      </select>
+    </div>
+    <div class="sliders">
+      <label>Farmer drop share <input id="drop" type="range" min="1" max="15" step="0.5" value="5"> <b id="dropv">5%</b></label>
+      <label>Farm horizon <input id="horizon" type="range" min="4" max="52" step="1" value="26"> <b id="horizonv">26 weeks</b></label>
+      <span class="hint">Net per hour and verdicts recompute live from each row's implied value, peer odds, cost and hours.</span>
+    </div>
+    <div class="count" id="count"></div>
+    <table class="board">
+      <thead><tr>
+        <th>Rank</th><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">7d</th>
+        <th class="num">Implied value</th><th class="num">Bootstrap range</th><th class="num">×TVL</th>
+        <th class="num">Odds</th><th class="num">Conf</th><th class="num">Net / hour</th><th>Verdict</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section id="view-detail" hidden></section>
+
+  <section id="view-ledger" hidden>
+    <div class="toolbar">
+      <input id="lq" type="search" placeholder="Search the ledger…">
+      <select id="lclass">
+        <option value="">Every protocol</option>
+        <option value="ranked">Ranked on the board</option>
+        <option value="live">Token already live — set aside</option>
+        <option value="aside">Set aside (exchange / versioned)</option>
+      </select>
+    </div>
+    <p class="note" id="ledger-note"></p>
+    <table class="board">
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th>Class</th><th>Why</th></tr></thead>
+      <tbody id="lrows"></tbody>
+    </table>
+  </section>
+
+  <section id="view-model" hidden></section>
+</main>
+
+<footer>
+  <p>Implied value is this radar's own claim, derived from the snapshot's figures at build time — not a prediction that a token will be issued, and not make.fun's claim. Farm plans are starting points, not financial advice.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
